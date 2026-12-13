@@ -247,6 +247,38 @@ CodeZero was used to assist selected development tasks. Architecture decisions, 
 - Workload balancing and fairness analysis.
 - Real-time incident notifications.
 - Advanced operational analytics.
+## Testing
+
+OpsDesk includes an initial backend test suite using Node.js Test Runner and Supertest.
+
+Currently covered:
+- API health status
+- Login input validation
+- Invalid login credentials response
+- Missing authentication header
+- Invalid JWT token
+- Valid JWT token
+- Expired JWT token
+
+Run tests from the backend directory:
+
+```bash
+npm test
+```
+
+**Latest test result:** 7 passed, 0 failed.
+
+Note: These initial tests use a separate Express test application. Integration testing against the production routes and MongoDB is a future improvement.
+
+## CodeZero Development Activities
+
+CodeZero was used as a development assistant during the OpsDesk project.
+
+1. **Project Structure Review:** Inspected the project structure and identified its main components.
+2. **Leave Management Development:** Used CodeZero assistance to develop the Leave Management module, then independently reviewed and tested the implementation.
+3. **Backend Test Review:** Asked CodeZero to review the backend test suite. It identified missing JWT, role-based authorization, shift scheduling, leave approval and incident assignment coverage. The findings were independently reviewed.
+
+CodeZero was used as an assistant; implementation decisions and verification were performed independently.
 
 ## 12. Project Status
 
