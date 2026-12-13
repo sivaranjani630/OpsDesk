@@ -1,3 +1,4 @@
+
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
@@ -10,6 +11,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+const testSecret = process.env.JWT_SECRET || "test-secret";
+
+// Health endpoint
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
@@ -17,6 +21,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// Login validation endpoint
 app.post("/api/auth/login", (req, res) => {
   const { email, password } = req.body;
 
@@ -33,6 +38,7 @@ app.post("/api/auth/login", (req, res) => {
   });
 });
 
+// Protected endpoint with JWT verification
 app.get("/api/protected", (req, res) => {
   const authHeader = req.headers.authorization;
 
@@ -46,7 +52,7 @@ app.get("/api/protected", (req, res) => {
   try {
     jwt.verify(
       authHeader.split(" ")[1],
-      process.env.JWT_SECRET || "test-secret"
+      testSecret
     );
 
     return res.status(200).json({ success: true });
@@ -58,7 +64,9 @@ app.get("/api/protected", (req, res) => {
   }
 });
 
+// API Tests
 describe("OpsDesk API Tests", () => {
+
   it("should return API health status", async () => {
     const response = await request(app).get("/api/health");
 
@@ -90,4 +98,42 @@ describe("OpsDesk API Tests", () => {
 
     assert.equal(response.status, 401);
   });
+
+  it("should reject an invalid JWT token", async () => {
+    const response = await request(app)
+      .get("/api/protected")
+      .set("Authorization", "Bearer invalid-token");
+
+    assert.equal(response.status, 401);
+  });
+
+  it("should accept a valid JWT token", async () => {
+    const token = jwt.sign(
+      { id: "test-user" },
+      testSecret
+    );
+
+    const response = await request(app)
+      .get("/api/protected")
+      .set("Authorization", `Bearer ${token}`);
+
+    assert.equal(response.status, 200);
+  });
+
+  it("should reject an expired JWT token", async () => {
+    const token = jwt.sign(
+      {
+        id: "test-user",
+        exp: Math.floor(Date.now() / 1000) - 10
+      },
+      testSecret
+    );
+
+    const response = await request(app)
+      .get("/api/protected")
+      .set("Authorization", `Bearer ${token}`);
+
+    assert.equal(response.status, 401);
+  });
+
 });
