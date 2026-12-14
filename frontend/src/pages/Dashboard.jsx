@@ -10,16 +10,16 @@ import {
 import api from "../services/api";
 
 const incidentStatuses = [
-  { label: "Open", color: "#ef6472" },
-  { label: "Investigating", color: "#f5a623" },
-  { label: "Resolved", color: "#22a879" },
-  { label: "Closed", color: "#718096" }
+  { label: "Open", color: "#E58F83" },
+  { label: "Investigating", color: "#E9AD65" },
+  { label: "Resolved", color: "#83BBA5" },
+  { label: "Closed", color: "#92968B" }
 ];
 
 const shiftStatuses = [
-  { label: "Scheduled", color: "#3978f6" },
-  { label: "Completed", color: "#22a879" },
-  { label: "Cancelled", color: "#ef6472" }
+  { label: "Scheduled", color: "#B0B88A" },
+  { label: "Completed", color: "#83BBA5" },
+  { label: "Cancelled", color: "#E58F83" }
 ];
 
 function Dashboard() {
@@ -126,25 +126,33 @@ function Dashboard() {
       title: "Active Services",
       value: stats.services,
       icon: Server,
-      color: "blue"
+      color: "blue",
+      accent: "#B0B88A",
+      note: "Services currently active"
     },
     {
       title: "Scheduled Shifts",
       value: stats.shifts,
       icon: CalendarCheck,
-      color: "green"
+      color: "green",
+      accent: "#83BBA5",
+      note: "Upcoming scheduled coverage"
     },
     {
       title: "Total Incidents",
       value: stats.incidents,
       icon: ClipboardList,
-      color: "purple"
+      color: "purple",
+      accent: "#B9A5D5",
+      note: "All reported incidents"
     },
     {
       title: "Open Incidents",
       value: stats.openIncidents,
       icon: AlertTriangle,
-      color: "red"
+      color: "red",
+      accent: "#E58F83",
+      note: "Require attention"
     }
   ];
 
@@ -178,16 +186,16 @@ function Dashboard() {
     <div className="dashboard">
       <div className="page-header">
         <div>
-          <p className="welcome-text">OPERATIONS OVERVIEW</p>
-          <h1>Dashboard</h1>
+          <p className="welcome-text">YOUR WORKSPACE / OVERVIEW</p>
+          <h1>Operations dashboard</h1>
           <p className="page-description">
-            Monitor your engineering operations in one place.
+            A clear view of your engineering operations and team activity.
           </p>
         </div>
 
         <div className="live-status">
           <span className="status-dot"></span>
-          Operations Overview
+          Operations overview
         </div>
       </div>
 
@@ -198,26 +206,31 @@ function Dashboard() {
           const Icon = card.icon;
 
           return (
-            <div className="stat-card" key={card.title}>
+            <div
+              className="stat-card"
+              key={card.title}
+              style={{ "--card-accent": card.accent }}
+            >
               <div className={`stat-icon ${card.color}`}>
-                <Icon size={22} />
+                <Icon size={20} />
               </div>
+
               <h3>{card.title}</h3>
               <h2>{loading ? "—" : card.value}</h2>
+              <p className="stat-note">{card.note}</p>
             </div>
           );
         })}
       </div>
 
       <div className="charts-grid">
-        {/* Incident Donut Chart */}
         <div className="content-card chart-card">
           <div className="chart-heading">
             <div>
-              <h3>Incident Overview</h3>
-              <p>Breakdown by incident status</p>
+              <h3>Incident overview</h3>
+              <p>Distribution by incident status</p>
             </div>
-            <Activity size={20} color="#3978f6" />
+            <Activity size={21} color="#E9AD65" />
           </div>
 
           {totalIncidentCount === 0 ? (
@@ -240,7 +253,7 @@ function Dashboard() {
               >
                 <div className="donut-center">
                   <strong>{totalIncidentCount}</strong>
-                  <span>Total</span>
+                  <span>Total incidents</span>
                 </div>
               </div>
 
@@ -260,14 +273,13 @@ function Dashboard() {
           )}
         </div>
 
-        {/* Shift Bar Chart */}
         <div className="content-card chart-card">
           <div className="chart-heading">
             <div>
-              <h3>Shift Distribution</h3>
+              <h3>Shift distribution</h3>
               <p>Current shift status breakdown</p>
             </div>
-            <CalendarCheck size={20} color="#3978f6" />
+            <CalendarCheck size={21} color="#B0B88A" />
           </div>
 
           {totalShiftCount === 0 ? (
@@ -291,6 +303,7 @@ function Dashboard() {
                       <span>{item.label}</span>
                       <strong>{count}</strong>
                     </div>
+
                     <div className="bar-track">
                       <div
                         className="bar-fill"
@@ -307,14 +320,13 @@ function Dashboard() {
           )}
         </div>
 
-        {/* Incidents by Service */}
         <div className="content-card chart-card service-chart-card">
           <div className="chart-heading">
             <div>
-              <h3>Incidents by Service</h3>
+              <h3>Incidents by service</h3>
               <p>Services with reported incidents</p>
             </div>
-            <Server size={20} color="#3978f6" />
+            <Server size={21} color="#B9A5D5" />
           </div>
 
           {serviceCounts.length === 0 ? (
@@ -338,6 +350,7 @@ function Dashboard() {
                       <span>{service.name}</span>
                       <strong>{service.count}</strong>
                     </div>
+
                     <div className="bar-track">
                       <div
                         className="bar-fill service-bar-fill"
@@ -353,7 +366,7 @@ function Dashboard() {
       </div>
 
       <div className="content-card summary-card">
-        <h3>Operations Summary</h3>
+        <h3>Operations summary</h3>
         <p>
           {loading
             ? "Loading your workspace statistics..."

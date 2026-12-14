@@ -5,7 +5,8 @@ import {
   CalendarDays,
   ClipboardList,
   AlertTriangle,
-  LogOut
+  LogOut,
+  Activity
 } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 
@@ -22,10 +23,10 @@ function Sidebar() {
     { name: "Leave Requests", icon: ClipboardList, path: "/leave" },
     { name: "Incidents", icon: AlertTriangle, path: "/incidents" },
     {
-  name: "Manage Leave",
-  icon: ClipboardList,
-  path: "/manage-leave"
-}
+      name: "Manage Leave",
+      icon: ClipboardList,
+      path: "/manage-leave"
+    }
   ];
 
   const logout = () => {
@@ -38,7 +39,10 @@ function Sidebar() {
     <aside className="sidebar">
       <div className="brand">
         <div className="brand-icon">O</div>
-        <h2>OpsDesk</h2>
+        <div>
+          <h2>OpsDesk</h2>
+          <span className="brand-caption">ENGINEERING OPERATIONS</span>
+        </div>
       </div>
 
       <p className="menu-heading">WORKSPACE</p>
@@ -46,17 +50,9 @@ function Sidebar() {
       <nav className="sidebar-menu">
         {menuItems
           .filter((item) => {
-            if (item.path === "/services") {
+            if (["/services", "/shifts", "/manage-leave"].includes(item.path)) {
               return ["admin", "manager"].includes(role);
             }
-
-            if (item.path === "/shifts") {
-              return ["admin", "manager"].includes(role);
-            }
-            if (item.path === "/manage-leave") {
-              return ["admin", "manager"].includes(role);
-            }
-
 
             return true;
           })
@@ -67,11 +63,12 @@ function Sidebar() {
               <NavLink
                 to={item.path}
                 key={item.name}
+                end={item.path === "/"}
                 className={({ isActive }) =>
                   isActive ? "menu-item active" : "menu-item"
                 }
               >
-                <Icon size={19} />
+                <Icon size={19} strokeWidth={1.8} />
                 <span>{item.name}</span>
               </NavLink>
             );
@@ -79,13 +76,23 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-bottom">
+        <div className="sidebar-status">
+          <span className="sidebar-status-icon">
+            <Activity size={15} />
+          </span>
+          <div>
+            <strong>Workspace active</strong>
+            <span>OpsDesk operations</span>
+          </div>
+        </div>
+
         <div className="user-info">
           <strong>{user.name || "User"}</strong>
           <span>{role}</span>
         </div>
 
         <button className="logout-button" onClick={logout}>
-          <LogOut size={19} />
+          <LogOut size={17} />
           <span>Logout</span>
         </button>
       </div>
