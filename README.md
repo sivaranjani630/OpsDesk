@@ -166,52 +166,57 @@ OpsDesk/
 ├── .gitignore
 └── README.md
 ```
-
 ## 7. Application Screenshots
 
-OpsDesk provides separate role-based workflows for administrators and engineers.
+OpsDesk provides role-based interfaces for Administrators and Engineers to manage engineering operations.
 
 ### 7.1 Login Page
 
-Provides a login interface for registered users. After successful authentication, users can access application features according to their assigned roles.
+Provides a secure login interface for registered users. Users access application features according to their assigned roles.
 
-![Login Page](screenshots/06-login.png)
+![Login Page](screenshots/Login.png)
 
 ### 7.2 Admin Dashboard
 
-Displays an overview of engineering operations using summary cards and visual charts. Administrators can monitor services, scheduled shifts, and incident statistics.
+Displays an overview of engineering operations through summary cards and charts, including service statistics, scheduled shifts, and incident information.
 
-![Admin Dashboard](screenshots/01-dashboard.png)
+![Admin Dashboard](screenshots/Dashboard1.png)
 
-### 7.3 Service Management
+### 7.3 Dashboard Analytics
 
-Allows administrators to create and manage engineering services. Services represent the operational areas supported by the engineering team.
+Provides additional visual insights into incident status, shift distribution, and incidents across engineering services.
 
-![Service Management](screenshots/02-services.png)
+![Dashboard Analytics](screenshots/Dashboard2.png)
 
-### 7.4 Shift Management
+### 7.4 Service Management
 
-Allows administrators to assign engineers to specific services and schedule their working hours. Shift information helps maintain service coverage and supports on-call incident assignment.
+Allows administrators to create and manage engineering services such as Payment Gateway, Authentication Service, and Notification Service.
 
-![Shift Management](screenshots/03-shifts.png)
+![Service Management](screenshots/Services.png)
 
-### 7.5 Engineer Leave Requests
+### 7.5 Shift Management
 
-Shows the engineer-side leave management interface. Engineers can submit leave requests and view the status of their applications.
+Allows administrators to schedule engineers for specific services and define their shift timings, supporting workforce availability and service coverage.
 
-![Engineer Leave Requests](screenshots/05-leave-requests.png)
+![Shift Management](screenshots/Shift%20scheduling.png)
 
-### 7.6 Admin Leave Approvals
+### 7.6 Engineer Leave Requests
 
-Shows the administrator-side leave management interface. Administrators can review pending engineer requests and approve or reject them while considering scheduled shift conflicts.
+Allows engineers to submit leave requests and view the status of their applications.
 
-![Admin Leave Approvals](screenshots/07-admin-leave-approvals.png)
+![Engineer Leave Requests](screenshots/Leave%20request%20page%20of%20enginner.png)
 
-### 7.7 Incident Management
+### 7.7 Admin Leave Approvals
 
-Allows engineers to report incidents against engineering services, specify severity, and track incident information. The system supports automatic assignment to an available on-duty engineer.
+Allows administrators to review pending engineer leave requests and approve or reject them.
 
-![Incident Management](screenshots/04-incidents.png)
+![Admin Leave Approvals](screenshots/Leave%20approvals%20by%20admin.png)
+
+### 7.8 Incident Management
+
+Allows engineers to report incidents against engineering services, specify severity, and track reported operational issues.
+
+![Incident Management](screenshots/Incident%20reporting.png)
 
 ## 8. Installation and Setup
 
